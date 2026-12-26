@@ -1,6 +1,5 @@
 package com.xm666.realisticcruelty.math;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -12,19 +11,6 @@ public class VectorMath {
         if (!axis.equals(Vec3.ZERO)) return axis;
 
         return direction.cross(new Vec3(0.0, 1.0, 0.0));
-    }
-
-    public static Vec3 randomRotate(Vec3 direction, float angle) {
-        var perpendicular = getPerpendicular(direction);
-        var perpendicular3f = perpendicular.toVector3f();
-        var perpendicularRotation = quaternionFromAxisAngle(perpendicular3f, angle);
-
-        var direction3f = direction.toVector3f();
-        var randomAngle = Random.nextFloat(Mth.TWO_PI);
-        var randomRotation = quaternionFromAxisAngle(direction3f, randomAngle);
-
-        direction3f.rotate(perpendicularRotation).rotate(randomRotation);
-        return new Vec3(direction3f);
     }
 
     public static Quaternionf quaternionFromAxisAngle(Vector3f axis, float angle) {

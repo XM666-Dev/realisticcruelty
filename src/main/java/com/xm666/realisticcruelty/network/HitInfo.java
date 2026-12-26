@@ -53,7 +53,7 @@ public abstract class HitInfo {
         public Transform getBloodTransform() {
             var spreadDegrees = getBloodSpreadDegrees();
             var rotationAngle = Random.nextAngle(spreadDegrees);
-            var particleRotation = VectorMath.randomRotate(particleDirection, rotationAngle);
+            var particleRotation = Random.randomRotate(particleDirection, rotationAngle);
             return new Transform(addBloodDepthOffset(hitPosition, particleRotation), particleRotation);
         }
 
@@ -97,7 +97,7 @@ public abstract class HitInfo {
         public Transform getBloodTransform() {
             var spreadDegrees = getBloodSpreadDegrees();
             var rotationAngle = Random.nextAngle(spreadDegrees);
-            var particleRotation = VectorMath.randomRotate(particleDirection, rotationAngle);
+            var particleRotation = Random.randomRotate(particleDirection, rotationAngle);
             return new Transform(addBloodDepthOffset(hitPosition, particleRotation), particleRotation);
         }
     }
@@ -187,7 +187,7 @@ public abstract class HitInfo {
         public Transform getBloodTransform() {
             var spreadDegrees = getBloodSpreadDegrees();
             var rotationAngle = Random.nextAngle(spreadDegrees);
-            var hitRotation = VectorMath.randomRotate(hitDirection, rotationAngle);
+            var hitRotation = Random.randomRotate(hitDirection, rotationAngle);
             var destinationPosition = sourcePosition.add(hitRotation);
             var particlePosition = ClipHandler.expandedClip(targetBoundingBox, sourcePosition, destinationPosition);
             var particleRotation = VectorMath.reflect(hitRotation, particleDirection);
