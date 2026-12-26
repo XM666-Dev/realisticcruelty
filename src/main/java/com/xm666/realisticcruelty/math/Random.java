@@ -2,6 +2,7 @@ package com.xm666.realisticcruelty.math;
 
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 public class Random {
     private static final RandomSource random = RandomSource.create();
@@ -45,5 +46,18 @@ public class Random {
     public static float nextAngle(float spread) {
         var spreadAngle = Mth.DEG_TO_RAD * spread;
         return Random.nextFloat(-spreadAngle, spreadAngle);
+    }
+
+    public static Vec3 randomRotate(Vec3 direction, float angle) {
+        var perpendicular = VectorMath.getPerpendicular(direction);
+        var perpendicular3f = perpendicular.toVector3f();
+        var perpendicularRotation = VectorMath.quaternionFromAxisAngle(perpendicular3f, angle);
+
+        var direction3f = direction.toVector3f();
+        var randomAngle = nextFloat(Mth.TWO_PI);
+        var randomRotation = VectorMath.quaternionFromAxisAngle(direction3f, randomAngle);
+
+        direction3f.rotate(perpendicularRotation).rotate(randomRotation);
+        return new Vec3(direction3f);
     }
 }
