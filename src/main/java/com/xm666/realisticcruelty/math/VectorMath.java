@@ -1,5 +1,6 @@
 package com.xm666.realisticcruelty.math;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
